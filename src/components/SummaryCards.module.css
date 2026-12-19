@@ -1,0 +1,9 @@
+.cards { container: cards / inline-size; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .5rem; margin: .5rem 0; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: clamp(1rem, 3cqw, 1.25rem); min-height: 7.5rem; display: grid; align-content: space-between; box-shadow: var(--shadow-sm); }
+.card small { color: var(--muted); }
+.card strong { font-size: clamp(1.25rem, 4cqw, 1.5rem); }
+.pink strong { color: var(--accent); }
+.dashboardDragHandle { position: absolute; top: .5rem; right: .5rem; display: grid; place-items: center; width: 1.5rem !important; height: 1.5rem !important; min-height: 0 !important; padding: 0 !important; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: grab; font-size: .85rem; line-height: 1; }
+.dashboardDragHandle:hover { background: var(--surface-soft); color: var(--primary); box-shadow: none; }
+.is-dragging { opacity: .5; }
+.dragPreview { width: min(18rem, 80vw); opacity: .96; box-shadow: var(--shadow-lg); }

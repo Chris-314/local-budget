@@ -1,0 +1,1 @@
+.chart-wrap { height: clamp(15rem, 35cqw, 20rem); max-width: 42rem; width: 100%; margin: var(--space-4) auto; }

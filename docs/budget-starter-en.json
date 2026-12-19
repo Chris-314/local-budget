@@ -1,0 +1,36 @@
+{
+  "language": "en",
+  "transactions": [],
+  "rules": [
+    { "pattern": "salary|payroll|pay slip", "flags": "i", "tag": "Salary", "category": "finances", "kind": "income" },
+    { "pattern": "benefit|allowance|government payment", "flags": "i", "tag": "Benefits", "category": "finances", "kind": "income" },
+    { "pattern": "rent|landlord|mortgage|housing", "flags": "i", "tag": "Housing", "category": "logement-charges", "kind": "usual" },
+    { "pattern": "grocery|supermarket|market|food shop", "flags": "i", "tag": "Groceries", "category": "alimentation", "kind": "usual" },
+    { "pattern": "restaurant|cafe|coffee|takeaway|delivery", "flags": "i", "tag": "Restaurant", "category": "alimentation", "kind": "usual" },
+    { "pattern": "fuel|gas station|petrol|parking|toll", "flags": "i", "tag": "Car travel", "category": "transport", "kind": "usual" },
+    { "pattern": "bus|train|metro|transit|taxi|rideshare", "flags": "i", "tag": "Public transport", "category": "transport", "kind": "usual" },
+    { "pattern": "pharmacy|doctor|medical|vet|health", "flags": "i", "tag": "Health", "category": "sante-animaux", "kind": "usual" },
+    { "pattern": "streaming|music subscription|video subscription|cloud subscription", "flags": "i", "tag": "Subscriptions", "category": "abonnements", "kind": "subscription" },
+    { "pattern": "transfer|savings|internal movement", "flags": "i", "tag": "Transfer", "category": "finances", "kind": "transfer" },
+    { "pattern": "cash withdrawal|atm|cash machine", "flags": "i", "tag": "Cash withdrawal", "category": "uncategorized", "kind": "usual" }
+  ],
+  "kinds": [
+    { "value": "uncategorized", "label": "Uncategorized", "color": "#9ba4b5" },
+    { "value": "income", "label": "Income", "color": "#12a87b" },
+    { "value": "usual", "label": "Everyday expenses", "color": "#3867f5" },
+    { "value": "subscription", "label": "Subscriptions", "color": "#ed8b35" },
+    { "value": "exceptional", "label": "Exceptional expenses", "color": "#d85891" },
+    { "value": "transfer", "label": "Transfers", "color": "#7d62d9" }
+  ],
+  "categories": [
+    { "value": "uncategorized", "label": "Uncategorized", "color": "#9ba4b5" },
+    { "value": "finances", "label": "Finances", "color": "#3867f5" },
+    { "value": "logement-charges", "label": "Housing and utilities", "color": "#12a87b" },
+    { "value": "alimentation", "label": "Food", "color": "#ed8b35" },
+    { "value": "transport", "label": "Transport", "color": "#d85891" },
+    { "value": "sante-animaux", "label": "Health and pets", "color": "#7d62d9" },
+    { "value": "achats-loisirs", "label": "Shopping and leisure", "color": "#29a7b9" },
+    { "value": "abonnements", "label": "Subscriptions", "color": "#e2b72b" },
+    { "value": "exceptionnel", "label": "Exceptional", "color": "#9ba4b5" }
+  ]
+}

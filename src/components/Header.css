@@ -1,0 +1,7 @@
+.topbar { position: relative; container: header / inline-size; width: min(calc(100% - 2 * var(--content-gutter)), var(--content-max)); margin: auto; display: flex; justify-content: space-between; align-items: center; gap: var(--space-5); padding: clamp(1.5rem, 5cqw, 3rem) 0 var(--space-5); }
+.topbar h1 { margin: 0; font-size: clamp(1.8rem, 5cqw, 2.5rem); letter-spacing: -.04em; }
+.topbar h1 span { color: var(--primary); }
+.topbar .controls { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+.topbar .settings { position: absolute; top: 0; right: 0; display: flex; gap: var(--space-3); align-items: center; justify-content: flex-end; }
+.header-settings-button { width: 1.5rem !important; min-width: 1.5rem !important; height: 1.5rem !important; min-height: 1.5rem !important; padding: 0 !important; font-size: .85rem; }
+@container header (max-width: 36rem) { .topbar { align-items: flex-start; flex-direction: column; } }

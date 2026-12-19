@@ -1,24 +1,21 @@
-import React from "react";
-import { useTheme } from "../theme";
+import "./Header.css";
+import { SettingToolbar } from "./SettingToolbar";
+import { useLanguage } from "../i18n";
 
-export function Header({ month, setMonth }: { month: string; setMonth: (m: string) => void }) {
-  const { theme, setTheme } = useTheme();
+export function Header({ month, year, setDate, onSettings }: { month: number, year: number; setDate: (date: Date) => void; onSettings: () => void }) {
+  const { t } = useLanguage();
+  const monthStr = `${year.toString().padStart(4, "0")}-${(month + 1).toString().padStart(2, "0")}`;
   return (
     <header className="topbar">
-      <div>
-        <p className="eyebrow">VOTRE BUDGET, EN LOCAL</p>
-        <h1>Mes finances <span>✳</span></h1>
+      <div className="settings">
+        <SettingToolbar onSettings={onSettings} />
+      </div>
+      <div className="branding">
+        <p className="eyebrow">{t.app.eyebrow}</p>
+        <h1>{t.app.title} <span>✳</span></h1>
       </div>
       <div className="controls">
-      <button
-        className="button secondary"
-        style={{ marginLeft: 16 }}
-        onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-        aria-label="Changer le thème"
-      >
-        {theme === "light" ? "🌞" : "🌙"}
-      </button>
-      <label>Mois <input id="month" type="month" value={month} onChange={e => setMonth(e.target.value)} /></label>
+        <label>{t.app.month} <input id="month" type="month" value={monthStr} onChange={e => setDate(new Date(e.target.value))} /></label>
       </div>
     </header>
   );

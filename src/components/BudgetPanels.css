@@ -1,0 +1,30 @@
+.budget-panels { container: budget / inline-size; display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: .5rem; margin: .5rem 0; }
+.budget-panel { position: relative; min-width: 0; margin: 0; transition: background .15s, border-color .15s; }
+.budget-panel:has(.transaction-detail:hover) { border-color: var(--blue-400); }
+.budget-heading { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.budget-heading h2 { margin: 0 0 var(--space-3); }
+.budget-heading strong { color: var(--primary); white-space: nowrap; }
+.budget-heading-actions { display: inline-flex; align-items: center; gap: .5rem; padding-right: 2rem; }
+.budget-heading-actions .dashboard-drag-handle { position: absolute; top: .5rem; right: .5rem; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; min-height: 0; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: grab; font-size: .85rem; line-height: 1; }
+.budget-heading-actions .dashboard-drag-handle:hover { background: var(--surface-soft); color: var(--primary); box-shadow: none; }
+.budget-panel.is-dragging, .card.is-dragging { opacity: .5; }
+.dashboard-drag-preview { width: min(30rem, 80vw); opacity: .96; box-shadow: var(--shadow-lg); }
+.label-group { margin: var(--space-3) 0 var(--space-5); }
+.label-group summary { cursor: pointer; color: var(--muted); font-size: .82rem; padding: var(--space-1) 0; border: 1px solid transparent; border-radius: var(--radius-sm); }
+.label-group summary::marker, .operations-details summary::marker { color: var(--primary); }
+.label-group.drag-over { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); border: .12rem solid var(--primary); border-radius: var(--radius-md); padding: var(--space-2); box-shadow: 0 0 0 .2rem var(--focus-ring); }
+.label-group.drag-over summary { color: var(--primary); }
+.label-group .amount { color: var(--primary); font-weight: 600; }
+.transaction-detail { display: grid; grid-template-columns: 1.25rem 1.4rem 3.75rem minmax(0, 1fr) auto; align-items: center; gap: var(--space-3); padding: var(--space-3) .15rem; border-bottom: 1px solid var(--border); font-size: .82rem; cursor: grab; }
+.transaction-detail:active { cursor: grabbing; }
+.transaction-detail:hover { background: var(--surface-soft); }
+.transaction-detail.is-dragging { opacity: .5; }
+.transaction-detail time { color: var(--muted); font-size: .75rem; }
+.transaction-drag-handle { min-height: auto; padding: 0 .2rem; background: transparent; color: var(--muted); cursor: grab; font-size: .85rem; line-height: 1; }
+.transaction-drag-handle:hover { background: var(--surface-soft); color: var(--primary); box-shadow: none; }
+.transaction-drag-overlay { background: var(--surface-raised); border: 1px solid var(--primary); border-radius: var(--radius-sm); box-shadow: var(--shadow-lg); opacity: .95; }
+.mini-description { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.operation-icon { display: inline-grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--surface-soft); color: var(--primary); font-weight: 800; }
+.operation-icon.credit { background: color-mix(in srgb, var(--success) 16%, var(--surface)); color: var(--success); }
+.operation-icon.debit { background: color-mix(in srgb, var(--danger) 14%, var(--surface)); color: var(--danger); }
+@container budget (max-width: 42rem) { .budget-panels { grid-template-columns: 1fr; } .transaction-detail { grid-template-columns: 1.25rem minmax(0, 1fr) auto; } .transaction-detail time { display: none; } }
